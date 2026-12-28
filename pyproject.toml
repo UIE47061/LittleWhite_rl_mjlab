@@ -1,0 +1,81 @@
+[build-system]
+requires = ["uv_build>=0.8.19,<0.11.0"]
+build-backend = "uv_build"
+
+[project]
+name = "littlewhite-rl-mjlab"
+version = "0.1.0"
+description = "Little White quadruped locomotion training on mjlab (MuJoCo-Warp)."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  # The training engine: the BigRedDog fork of mjlab 1.5.3. It holds the CTS-MoE
+  # algorithm, the RoboGauge terrains and the reward functions this repo builds on.
+  # Pinned to one commit, so an update there cannot change a training run here.
+  "mjlab",
+  "onnxruntime>=1.24",
+]
+
+# mjlab imports every package listed under this group, which registers the tasks here.
+[project.entry-points."mjlab.tasks"]
+littlewhite_rl = "littlewhite_rl.tasks"
+
+[project.optional-dependencies]
+cu128 = ["torch>=2.7.0"]
+cpu = ["torch>=2.7.0"]
+
+[dependency-groups]
+dev = ["pytest>=9.0.3", "ruff>=0.14.14"]
+
+[tool.uv]
+conflicts = [[{ extra = "cu128" }, { extra = "cpu" }]]
+# The versions in the reference repo's own lock file.
+constraint-dependencies = [
+  "torch==2.9.0",
+  "mujoco==3.10.0",
+  "mujoco-warp==3.10.0.3",
+  "warp-lang==1.14.0",
+  "rsl-rl-lib==5.4.0",
+  "tensordict==0.10.0",
+  "numpy==2.3.4",
+]
+required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.build-backend]
+module-name = "littlewhite_rl"
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com/"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+mjlab = { git = "https://github.com/morrisx28/bigreddog_rl_mjlab", rev = "8bdb92d21d168a2aad54dd1b7807c8f12a759c15" }
+warp-lang = { index = "nvidia", marker = "sys_platform != 'darwin'" }
+torch = [
+  { index = "pytorch-cu128", extra = "cu128", marker = "sys_platform != 'darwin'" },
+  { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform != 'darwin'" },
+]
+
+[tool.ruff]
+src = ["src"]
+indent-width = 2
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]

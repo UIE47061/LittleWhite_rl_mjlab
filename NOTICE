@@ -1,0 +1,22 @@
+LittleWhite_rl_mjlab
+
+This repository contains and adapts work of others:
+
+* Task configuration in src/littlewhite_rl/tasks/robogauge_v3_pro and
+  scripts/export_onnx.py are adapted from bigreddog_rl_mjlab
+  (https://github.com/morrisx28/bigreddog_rl_mjlab, commit 8bdb92d), itself a fork of
+  mjlab (https://github.com/mujocolab/mjlab).
+  Copyright 2025, The mjlab Developers. Apache License 2.0, see LICENSE.
+  Changes: rewritten as one configuration for the Little White V3 Pro; every change of
+  a setting is listed in docs/differences.md.
+
+* The task follows the training half of "RoboGauge", arXiv 2602.00678.
+
+* src/littlewhite_rl/robots/v3_pro/little_white_v3_pro.xml and its meshes come from a
+  fork of csl_mujoco (https://github.com/morrisx28/csl_mujoco), which is based on
+  Unitree's unitree_mujoco. BSD 3-Clause License, see
+  src/littlewhite_rl/robots/v3_pro/LICENSE.
+  Changes: the front-left leg is listed before the front-right leg.
+
+* legacy/mjlab-1.6.0 holds the Little White V3 and V4 files written for mjlab 1.6.0.
+  They build on mjlab. Copyright 2025, The mjlab Developers. Apache License 2.0.
