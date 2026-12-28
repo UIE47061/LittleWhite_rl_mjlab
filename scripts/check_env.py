@@ -3,8 +3,8 @@
 Prints every randomized value next to the range that was asked for, measures the motor
 delay and the torque limit by experiment, and exits with an error if anything is off.
 
-  uv run python scripts/check_env.py              # GPU when there is one
-  uv run python scripts/check_env.py --device cpu --num-envs 256
+  python scripts/check_env.py              # GPU when there is one
+  python scripts/check_env.py --device cpu --num-envs 256
 """
 
 import argparse

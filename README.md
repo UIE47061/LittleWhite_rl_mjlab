@@ -19,14 +19,20 @@ V3 Pro 實機量到的值。每一項改動和原因在 [docs/differences.md](do
 uv sync --extra cu128 --group dev
 ```
 
-訓練引擎會從 bigreddog_rl_mjlab 的固定版本下載，不用另外裝 mjlab。
+每次打開新的終端機，先啟用環境，下面的指令才找得到：
+
+```bash
+source .venv/bin/activate
+```
+
+不要用 `uv run`：它會把 PyTorch 換成另一個版本，訓練中尤其危險。訓練引擎會從 bigreddog_rl_mjlab 的固定版本下載，不用另外裝 mjlab。
 
 ## 訓練
 
 先確認模擬器真的用了設定的值，再開始：
 
 ```bash
-uv run python scripts/check_env.py
+python scripts/check_env.py
 ```
 
 ```bash
@@ -39,7 +45,7 @@ scripts/train.sh start
 |---|---|
 | 看進度和剩餘時間 | `scripts/train.sh status` |
 | 看即時畫面 | `tmux attach -t littlewhite_v3pro`，按 `Ctrl-b` 再按 `d` 離開 |
-| 看曲線 | `uv run tensorboard --logdir logs/rsl_rl --port 6006` |
+| 看曲線 | `tensorboard --logdir logs/rsl_rl --port 6006` |
 | 暫停 | `scripts/train.sh pause` |
 | 從最新的 checkpoint 續跑 | `scripts/train.sh resume` |
 
@@ -53,15 +59,24 @@ scripts/train.sh start
 ## 看訓練結果
 
 ```bash
-uv run play Mjlab-Velocity-RoboGauge-LittleWhite-V3-Pro-CTS-MoE --checkpoint-file <model_XXXX.pt>
+play Mjlab-Velocity-RoboGauge-LittleWhite-V3-Pro-CTS-MoE --checkpoint-file <model_XXXX.pt>
 ```
 
 遠端沒有螢幕時加 `--viewer viser`，再用瀏覽器打開它印出的網址。
 
+步頻、抬腳高度、傾斜和跌倒次數可以用這個量，跑在 CPU 上，訓練中也能用：
+
+```bash
+python scripts/measure_gait.py <model_XXXX.pt> --terrain stairs_up --level 5
+```
+
+照參考設定練出來的步態偏小碎步，原因和試過的改法在
+[docs/differences.md](docs/differences.md) 最後一節。
+
 ## 匯出給機器人
 
 ```bash
-uv run python scripts/export_onnx.py <model_XXXX.pt>
+python scripts/export_onnx.py <model_XXXX.pt>
 ```
 
 - 輸入 225 個值：角速度 ×0.25、重力方向、指令、關節角度、關節速度 ×0.05、上一個動作，
@@ -78,8 +93,8 @@ uv run python scripts/export_onnx.py <model_XXXX.pt>
 |---|---|
 | `src/littlewhite_rl/robots/v3_pro/` | 模型、馬達設定、實機量到的數字（`real_params.py`） |
 | `src/littlewhite_rl/tasks/robogauge_v3_pro/` | 環境、獎勵、課程、學習設定 |
-| `scripts/` | 檢查環境、訓練、匯出 |
-| `tests/` | `uv run pytest` |
+| `scripts/` | 檢查環境、訓練、量步態、匯出 |
+| `tests/` | `pytest` |
 | `legacy/mjlab-1.6.0/` | V3、V4 的舊程式，要用 mjlab 1.6.0，不能直接在這裡跑 |
 
 ## 來源和授權

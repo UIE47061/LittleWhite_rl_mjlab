@@ -4,7 +4,7 @@ Training also writes an ONNX file, but only for its newest checkpoint. The file 
 its own description: joint order, stance, action scale, gains and observation list. The
 joint order is checked here, because legs in another order would make the robot fall.
 
-  uv run python scripts/export_onnx.py logs/rsl_rl/little_white_v3_pro_robogauge/<run>/model_19999.pt
+  python scripts/export_onnx.py logs/rsl_rl/little_white_v3_pro_robogauge/<run>/model_19999.pt
 
 Adapted from scripts/tools/export_checkpoint_onnx.py of morrisx28/bigreddog_rl_mjlab.
 """
