@@ -688,10 +688,15 @@ def v3_pro_robogauge_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
     sim=SimulationCfg(
       check_overflow=True,
       contact_sensor_maxmatch=64,
-      nconmax=256,
-      nccdmax=32,
-      njmax=1500,
-      hfield_candidate_capacity=256,
+      # V3 Pro: buffer sizes only, the physics is the same. The reference's sizes made
+      # one iteration take 10 s instead of 2 s on an RTX 4060 Ti. A buffer that is too
+      # small stops the training with an error (check_overflow), it never hides contacts.
+      nconmax=32,  # shared by all robots, 11 used per robot
+      nccdmax=16,  # shared by all robots
+      njmax=300,  # per robot, about 80 used
+      # Largest part: the trunk box, 0.38 m across at most. On the finest heightfield
+      # (5 cm cells) that is 9 x 9 cells of 2 triangles, 162 in any pose.
+      hfield_candidate_capacity=168,
       epa_horizon_capacity=128,
       mujoco=MujocoCfg(
         timestep=PHYSICS_TIMESTEP, iterations=10, ls_iterations=20, ccd_iterations=50

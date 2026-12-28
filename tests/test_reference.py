@@ -58,7 +58,13 @@ SIZE = (
   "/rewards/touchdown_impact/params/force_threshold",
   "/rewards/touchdown_tangential_impact/params/force_scale",
 )
-EXPECTED = (*ROBOT, *COMMANDS, *RESUME, *RANDOMIZATION, *NOISE, *SIZE)
+BUFFERS = (
+  "/sim/hfield_candidate_capacity",
+  "/sim/nccdmax",
+  "/sim/nconmax",
+  "/sim/njmax",
+)
+EXPECTED = (*ROBOT, *COMMANDS, *RESUME, *RANDOMIZATION, *NOISE, *SIZE, *BUFFERS)
 
 
 def _differences(own, reference) -> list[str]:

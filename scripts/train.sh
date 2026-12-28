@@ -6,7 +6,7 @@
 #   scripts/train.sh pause            stop at once; at most SAVE_EVERY iterations are lost
 #   scripts/train.sh resume [RUN]     go on from the newest checkpoint of RUN (or the last run)
 #
-# Settings can be given in front, e.g.  NUM_ENVS=1024 scripts/train.sh start
+# Settings can be given in front, e.g.  NUM_ENVS=2048 scripts/train.sh start
 # and mjlab options behind,        e.g.  scripts/train.sh start --agent.seed 7
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 TASK=Mjlab-Velocity-RoboGauge-LittleWhite-V3-Pro-CTS-MoE
 RUNS=logs/rsl_rl/little_white_v3_pro_robogauge
 SESSION=littlewhite_v3pro
-NUM_ENVS=${NUM_ENVS:-2048}
+NUM_ENVS=${NUM_ENVS:-4096}
 ITERATIONS=${ITERATIONS:-20000}
 SAVE_EVERY=${SAVE_EVERY:-250}
 

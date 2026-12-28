@@ -43,8 +43,8 @@ scripts/train.sh start
 | 暫停 | `scripts/train.sh pause` |
 | 從最新的 checkpoint 續跑 | `scripts/train.sh resume` |
 
-- 預設 2048 隻、20000 次迭代，每 250 次存一個 checkpoint。改數量：
-  `NUM_ENVS=1024 scripts/train.sh start`。
+- 預設 4096 隻、20000 次迭代，每 250 次存一個 checkpoint。顯示卡記憶體不夠時減少數量：
+  `NUM_ENVS=2048 scripts/train.sh start`。
 - 顯示卡上有別的程式時，`start` 和 `resume` 會停下來並列出是誰在用。
 - 續跑會開一個新的紀錄資料夾，步數、懲罰進度、地形難度和速度範圍都會接上。
 
