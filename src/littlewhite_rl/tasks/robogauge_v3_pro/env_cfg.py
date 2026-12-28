@@ -50,9 +50,9 @@ from mjlab.terrains import TerrainEntityCfg
 from mjlab.utils.noise import UniformNoiseCfg as Unoise
 from mjlab.viewer import ViewerConfig
 
-from littlewhite_rl.robots import v3_pro
-from littlewhite_rl.robots.v3_pro import real_params as real
-from littlewhite_rl.robots.v3_pro.constants import PHYSICS_TIMESTEP
+from littlewhite_rl.robots import little_white_v3_pro as v3_pro
+from littlewhite_rl.robots.little_white_v3_pro import real_params as real
+from littlewhite_rl.robots.little_white_v3_pro.constants import PHYSICS_TIMESTEP
 
 from .curriculums import command_levels, terrain_levels
 from .events import motor_output

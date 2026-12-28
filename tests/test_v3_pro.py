@@ -4,8 +4,8 @@ import mujoco
 import pytest
 from mjlab.entity import Entity
 
-from littlewhite_rl.robots import v3_pro
-from littlewhite_rl.robots.v3_pro import constants
+from littlewhite_rl.robots import little_white_v3_pro as v3_pro
+from littlewhite_rl.robots.little_white_v3_pro import constants
 
 
 @pytest.fixture(scope="module")

@@ -3,13 +3,16 @@
 小白四足機器人的強化學習訓練，建立在 [mjlab](https://github.com/mujocolab/mjlab)
 （MuJoCo-Warp）上。
 
-| Task | 內容 |
-|---|---|
-| `Mjlab-Velocity-RoboGauge-LittleWhite-V3-Pro-CTS-MoE` | V3 Pro 走路、斜坡、樓梯。老師／學生同時訓練（CTS），學生用 4 個專家的 MoE 網路，只靠自身感測器 |
+| 機型 | Task | 內容 |
+|---|---|---|
+| `little_white_v3_pro` | `Mjlab-Velocity-RoboGauge-LittleWhite-V3-Pro-CTS-MoE` | 走路、斜坡、樓梯。老師／學生同時訓練（CTS），學生用 4 個專家的 MoE 網路，只靠自身感測器 |
+| `little_white_v4` | `Mjlab-Velocity-Flat-Little-White-V4` 等 4 個 | 平地走路，見 [docs/v4_tasks.md](docs/v4_tasks.md) |
 
-這個 task 改寫自 [bigreddog_rl_mjlab](https://github.com/morrisx28/bigreddog_rl_mjlab) 的
+`list-envs` 會列出全部 task。
+
+V3 Pro 的 task 改寫自 [bigreddog_rl_mjlab](https://github.com/morrisx28/bigreddog_rl_mjlab) 的
 BigRedDog Plus 版。演算法、地形和獎勵項目相同，機器人、馬達、延遲和隨機化換成
-V3 Pro 實機量到的值。每一項改動和原因在 [docs/differences.md](docs/differences.md)。
+V3 Pro 實機量到的值，這些值只用在 V3 Pro，沒有套到 V4。每一項改動和原因在 [docs/differences.md](docs/differences.md)。
 
 ## 安裝
 
@@ -27,7 +30,7 @@ source .venv/bin/activate
 
 不要用 `uv run`：它會把 PyTorch 換成另一個版本，訓練中尤其危險。訓練引擎會從 bigreddog_rl_mjlab 的固定版本下載，不用另外裝 mjlab。
 
-## 訓練
+## 訓練 V3 Pro
 
 先確認模擬器真的用了設定的值，再開始：
 
@@ -91,13 +94,15 @@ python scripts/export_onnx.py <model_XXXX.pt>
 
 | 位置 | 內容 |
 |---|---|
-| `src/littlewhite_rl/robots/v3_pro/` | 模型、馬達設定、實機量到的數字（`real_params.py`） |
+| `src/littlewhite_rl/robots/little_white_v3_pro/` | 模型、馬達設定、實機量到的數字（`real_params.py`） |
 | `src/littlewhite_rl/tasks/robogauge_v3_pro/` | 環境、獎勵、課程、學習設定 |
-| `scripts/` | 檢查環境、訓練、量步態、匯出 |
+| `src/littlewhite_rl/robots/little_white_v4/` | V4 模型和馬達設定 |
+| `src/littlewhite_rl/tasks/velocity_v4/` | V4 的 4 個平地 task |
+| `scripts/` | V3 Pro 的檢查環境、訓練、量步態、匯出 |
 | `tests/` | `pytest` |
-| `legacy/mjlab-1.6.0/` | V3、V4 的舊程式，要用 mjlab 1.6.0，不能直接在這裡跑 |
+| `legacy/mjlab-1.6.0/` | V4 的原始程式和分階段訓練腳本，要用 mjlab 1.6.0，不能直接在這裡跑 |
 
 ## 來源和授權
 
 Apache-2.0，見 [LICENSE](LICENSE)。改寫自 mjlab 和 bigreddog_rl_mjlab（Apache-2.0）；
-V3 Pro 模型來自 csl_mujoco（BSD-3-Clause）。完整說明在 [NOTICE](NOTICE)。
+V3 Pro 模型來自 csl_mujoco（BSD-3-Clause），V4 模型來自 UIE47061/little_white_v4。完整說明在 [NOTICE](NOTICE)。

@@ -1,7 +1,7 @@
 # Little White V3 Pro 訓練參數紀錄
 
 依據 2026-12-28 的實機紀錄（新版網路 3 份、舊版 policy 2 份，馬達 24V）。
-這個 repo 用的數字在 [real_params.py](../src/littlewhite_rl/robots/v3_pro/real_params.py)，內容和下表相同。
+這個 repo 用的數字在 [real_params.py](../src/littlewhite_rl/robots/little_white_v3_pro/real_params.py)，內容和下表相同。
 
 ## 1. 結論
 

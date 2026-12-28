@@ -12,11 +12,15 @@ This repository contains and adapts work of others:
 
 * The task follows the training half of "RoboGauge", arXiv 2602.00678.
 
-* src/littlewhite_rl/robots/v3_pro/little_white_v3_pro.xml and its meshes come from a
+* src/littlewhite_rl/robots/little_white_v3_pro/little_white_v3_pro.xml and its meshes come from a
   fork of csl_mujoco (https://github.com/morrisx28/csl_mujoco), which is based on
   Unitree's unitree_mujoco. BSD 3-Clause License, see
-  src/littlewhite_rl/robots/v3_pro/LICENSE.
+  src/littlewhite_rl/robots/little_white_v3_pro/LICENSE.
   Changes: the front-left leg is listed before the front-right leg.
 
-* legacy/mjlab-1.6.0 holds the Little White V3 and V4 files written for mjlab 1.6.0.
-  They build on mjlab. Copyright 2025, The mjlab Developers. Apache License 2.0.
+* src/littlewhite_rl/robots/little_white_v4 comes from UIE47061/little_white_v4, commit
+  24f8b189. The model and meshes are unchanged.
+
+* src/littlewhite_rl/tasks/velocity_v4 and legacy/mjlab-1.6.0 hold the Little White V4
+  tasks written for mjlab 1.6.0. They build on mjlab, and base_cfg.py is a shortened copy
+  of its Unitree Go1 flat task. Copyright 2025, The mjlab Developers. Apache License 2.0.

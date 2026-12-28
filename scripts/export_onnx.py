@@ -25,7 +25,7 @@ from mjlab.rl.exporter_utils import (
 )
 from mjlab.tasks.registry import load_env_cfg, load_rl_cfg, load_runner_cls
 
-from littlewhite_rl.robots import v3_pro
+from littlewhite_rl.robots import little_white_v3_pro as v3_pro
 from littlewhite_rl.tasks.robogauge_v3_pro import TASK_ID
 
 
