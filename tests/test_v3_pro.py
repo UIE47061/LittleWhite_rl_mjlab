@@ -2,15 +2,18 @@
 
 import mujoco
 import pytest
-from mjlab.entity import Entity
 
-from littlewhite_rl.robots import little_white_v3_pro as v3_pro
-from littlewhite_rl.robots.little_white_v3_pro import constants
+from mjlab.asset_zoo.robots import little_white_v3_pro as v3_pro
+from mjlab.asset_zoo.robots.little_white_v3_pro import constants
+from mjlab.entity import Entity
+from mjlab.tasks.recovery.config.little_white_v3_pro.env_cfg import (
+  get_recovery_robot_cfg,
+)
 
 
 @pytest.fixture(scope="module")
 def model() -> mujoco.MjModel:
-  return Entity(v3_pro.get_v3_pro_robot_cfg()).spec.compile()
+  return Entity(v3_pro.get_little_white_v3_pro_robot_cfg()).spec.compile()
 
 
 def test_joints_are_in_the_order_of_the_robots_motors(model):
@@ -36,3 +39,15 @@ def test_only_feet_and_floor_decide_the_friction(model):
   for name in v3_pro.FOOT_GEOM_NAMES:
     foot = model.geom(name)
     assert (foot.priority[0], foot.condim[0], foot.margin[0]) == (1, 3, 0.0)
+
+
+def test_get_up_pose_starts_just_above_the_ground():
+  cfg = get_recovery_robot_cfg()
+  model = Entity(cfg).spec.compile()
+  data = mujoco.MjData(model)
+  mujoco.mj_resetDataKeyframe(model, data, 0)
+  mujoco.mj_forward(model, data)
+  for name in v3_pro.FOOT_GEOM_NAMES:
+    foot = model.geom(name)
+    gap = data.geom_xpos[foot.id][2] - foot.size[0]
+    assert 0.0 < gap < 0.006

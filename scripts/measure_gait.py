@@ -12,11 +12,11 @@ import argparse
 from dataclasses import asdict
 
 import torch
+
 from mjlab.envs import ManagerBasedRlEnv
 from mjlab.rl import RslRlVecEnvWrapper
 from mjlab.tasks.registry import load_env_cfg, load_rl_cfg, load_runner_cls
-
-from littlewhite_rl.tasks.robogauge_v3_pro import TASK_ID
+from mjlab.tasks.velocity.config.little_white_v3_pro import TASK_ID
 
 COMMANDS = (  # forward m/s, left m/s, turn rad/s
   (0.3, 0.0, 0.0),

@@ -2,9 +2,11 @@
 
 import pytest
 import torch
-from mjlab.envs import ManagerBasedRlEnv
 
-from littlewhite_rl.tasks.robogauge_v3_pro.env_cfg import v3_pro_robogauge_env_cfg
+from mjlab.envs import ManagerBasedRlEnv
+from mjlab.tasks.velocity.config.little_white_v3_pro.env_cfg import (
+  v3_pro_robogauge_env_cfg,
+)
 
 
 @pytest.fixture(scope="module")

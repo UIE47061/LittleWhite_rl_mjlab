@@ -16,6 +16,8 @@ from pathlib import Path
 
 import numpy as np
 import onnxruntime
+
+from mjlab.asset_zoo.robots import little_white_v3_pro as v3_pro
 from mjlab.envs import ManagerBasedRlEnv
 from mjlab.rl import RslRlVecEnvWrapper
 from mjlab.rl.exporter_utils import (
@@ -24,9 +26,7 @@ from mjlab.rl.exporter_utils import (
   get_policy_metadata,
 )
 from mjlab.tasks.registry import load_env_cfg, load_rl_cfg, load_runner_cls
-
-from littlewhite_rl.robots import little_white_v3_pro as v3_pro
-from littlewhite_rl.tasks.robogauge_v3_pro import TASK_ID
+from mjlab.tasks.velocity.config.little_white_v3_pro import TASK_ID
 
 
 def export(checkpoint: Path, out: Path) -> None:

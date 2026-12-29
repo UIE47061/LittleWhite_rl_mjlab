@@ -2,25 +2,33 @@ LittleWhite_rl_mjlab
 
 This repository contains and adapts work of others:
 
-* Task configuration in src/littlewhite_rl/tasks/robogauge_v3_pro and
-  scripts/export_onnx.py are adapted from bigreddog_rl_mjlab
-  (https://github.com/morrisx28/bigreddog_rl_mjlab, commit 8bdb92d), itself a fork of
-  mjlab (https://github.com/mujocolab/mjlab).
+* src/mjlab is mjlab 1.5.3 (https://github.com/mujocolab/mjlab, commit 598668b).
   Copyright 2025, The mjlab Developers. Apache License 2.0, see LICENSE.
-  Changes: rewritten as one configuration for the Little White V3 Pro; every change of
-  a setting is listed in docs/differences.md.
+  Changes: the example robots and tasks were removed, and the parts listed below added.
+  Its src/mjlab/utils/lab_api comes from Isaac Lab (https://github.com/isaac-sim/IsaacLab),
+  BSD 3-Clause License, as stated at the top of those files.
 
-* The task follows the training half of "RoboGauge", arXiv 2602.00678.
+* These parts come from bigreddog_rl_mjlab
+  (https://github.com/morrisx28/bigreddog_rl_mjlab, commit 8bdb92d), a fork of mjlab
+  under the same license: src/mjlab/rl/cts, src/mjlab/rl/robogauge,
+  src/mjlab/rl/obs_history.py, src/mjlab/rl/distributions.py,
+  src/mjlab/terrains/robogauge.py, src/mjlab/sim/hfield_capacity.py, the changes to
+  the actuators, managers, simulation, terrains, velocity rewards, commands, curricula
+  and training scripts, and scripts/export_onnx.py.
+  Changes: everything that the tasks in this repository do not use was removed.
 
-* src/littlewhite_rl/robots/little_white_v3_pro/little_white_v3_pro.xml and its meshes come from a
-  fork of csl_mujoco (https://github.com/morrisx28/csl_mujoco), which is based on
-  Unitree's unitree_mujoco. BSD 3-Clause License, see
-  src/littlewhite_rl/robots/little_white_v3_pro/LICENSE.
+* src/mjlab/tasks/velocity/config/little_white_v3_pro is adapted from the RoboGauge
+  CTS-MoE task of bigreddog_rl_mjlab, which reproduces the training half of
+  arXiv 2602.00678. Every change of a setting is listed in docs/differences.md.
+
+* src/mjlab/tasks/velocity/config/little_white_v4/base_cfg.py is a shortened copy of the
+  Unitree Go1 flat task of mjlab.
+
+* src/mjlab/asset_zoo/robots/little_white_v3_pro/little_white_v3_pro.xml and its meshes
+  come from a fork of csl_mujoco (https://github.com/morrisx28/csl_mujoco), which is
+  based on Unitree's unitree_mujoco. BSD 3-Clause License, see
+  src/mjlab/asset_zoo/robots/little_white_v3_pro/LICENSE.
   Changes: the front-left leg is listed before the front-right leg.
 
-* src/littlewhite_rl/robots/little_white_v4 comes from UIE47061/little_white_v4, commit
+* src/mjlab/asset_zoo/robots/little_white_v4 comes from UIE47061/little_white_v4, commit
   24f8b189. The model and meshes are unchanged.
-
-* src/littlewhite_rl/tasks/velocity_v4 and legacy/mjlab-1.6.0 hold the Little White V4
-  tasks written for mjlab 1.6.0. They build on mjlab, and base_cfg.py is a shortened copy
-  of its Unitree Go1 flat task. Copyright 2025, The mjlab Developers. Apache License 2.0.

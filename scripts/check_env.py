@@ -11,12 +11,14 @@ import argparse
 import sys
 
 import torch
-from mjlab.actuator import ActuatorCmd
-from mjlab.envs import ManagerBasedRlEnv
 
-from littlewhite_rl.robots import little_white_v3_pro as v3_pro
-from littlewhite_rl.robots.little_white_v3_pro import real_params as real
-from littlewhite_rl.tasks.robogauge_v3_pro.env_cfg import v3_pro_robogauge_env_cfg
+from mjlab.actuator import ActuatorCmd
+from mjlab.asset_zoo.robots import little_white_v3_pro as v3_pro
+from mjlab.asset_zoo.robots.little_white_v3_pro import real_params as real
+from mjlab.envs import ManagerBasedRlEnv
+from mjlab.tasks.velocity.config.little_white_v3_pro.env_cfg import (
+  v3_pro_robogauge_env_cfg,
+)
 
 failures: list[str] = []
 

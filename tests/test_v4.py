@@ -3,12 +3,12 @@
 import mujoco
 import pytest
 import torch
+
+from mjlab.asset_zoo.robots.little_white_v4 import FEET, build_spec
 from mjlab.envs import ManagerBasedRlEnv
 from mjlab.tasks.registry import list_tasks, load_env_cfg
 
-from littlewhite_rl.robots.little_white_v4 import FEET, build_spec
-
-TASKS = [f"Mjlab-Velocity-{name}Flat-Little-White-V4" for name in
+TASKS = [f"Mjlab-Velocity-{name}Flat-LittleWhite-V4" for name in
          ("", "Go2-", "Go2-Motor-", "Go2-Tracking-")]  # fmt: skip
 
 
