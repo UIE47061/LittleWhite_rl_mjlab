@@ -22,6 +22,7 @@ import torch.nn.functional as F
 from tensordict import TensorDict
 
 from mjlab.rl.cts.model import CTSActorModel
+from mjlab.rl.distributions import CalmStepsBetaDistribution
 from mjlab.rl.obs_history import term_major_to_time_major
 from mjlab.rl.robogauge.encoder import MoEHistoryEncoder
 
@@ -83,6 +84,11 @@ class RoboGaugeActorModel(CTSActorModel):
     self.load_balancing_coef = float(load_balancing_coef)
     self.actor_history_length = self.history_length
     self.actor_observation_dim = self.student_input_dim
+
+  def forward(self, obs: TensorDict, *args: Any, **kwargs: Any) -> torch.Tensor:
+    if isinstance(self.distribution, CalmStepsBetaDistribution):
+      self.distribution.calm = cast(torch.Tensor, obs["calm_steps"]) > 0.5
+    return super().forward(obs, *args, **kwargs)
 
   @property
   def moe_encoder(self) -> MoEHistoryEncoder:

@@ -6,6 +6,7 @@
 | 機型 | Task | 內容 |
 |---|---|---|
 | V3 Pro | `Mjlab-Velocity-RoboGauge-LittleWhite-V3-Pro-CTS-MoE` | 走路、斜坡、樓梯。CTS（老師／學生同時訓練），學生是 4 個專家的 MoE 網路 |
+| V3 Pro | `Mjlab-Velocity-RoboGauge-LittleWhite-V3-Pro-Steep-CTS-MoE` | 從上面那個接著練 45 度斜坡和 20 公分樓梯，**只限模擬**，見 [docs/steep.md](docs/steep.md) |
 | V3 Pro | `Mjlab-Recovery-LittleWhite-V3-Pro` | 跌倒後站起來，**只限模擬** |
 | V4 | `Mjlab-Recovery-LittleWhite-V4` | 跌倒後站起來 |
 | V4 | `Mjlab-Velocity-Flat-LittleWhite-V4` 等 4 個 | 平地走路，見 [docs/v4_tasks.md](docs/v4_tasks.md) |
@@ -76,6 +77,7 @@ scripts/train.sh start
 - 預設 4096 隻、20000 次迭代，每 250 次存一個 checkpoint。
 - 顯示卡上有別的程式時，`start` 和 `resume` 會停下來並列出是誰在用。
 - 續跑會開一個新的紀錄資料夾，步數、懲罰進度、地形難度和速度範圍都會接上。
+- 接著練陡坡和高樓梯：`STEEP=1 ITERATIONS=30000 scripts/train.sh from <model_XXXX.pt>`。
 
 ## 看訓練結果
 
@@ -85,11 +87,12 @@ play Mjlab-Velocity-RoboGauge-LittleWhite-V3-Pro-CTS-MoE --checkpoint-file <mode
 
 遠端沒有螢幕時加 `--viewer viser`，再用瀏覽器打開它印出的網址。
 
-下面兩個可以加 `--device cpu`，訓練中也能用：
+下面都能在訓練中用。沒寫「只用 CPU」的要加 `--device cpu`：
 
 | 量什麼 | 指令 |
 |---|---|
 | 走路的步頻、抬腳高度、傾斜、跌倒次數 | `python scripts/measure_gait.py <model_XXXX.pt> --terrain stairs_up --level 5` |
+| 上得去幾度的斜坡、多高的樓梯（只用 CPU） | `python scripts/measure_climb.py <model_XXXX.pt> face_up 45` |
 | 從每種跌倒姿勢站起來的成功次數 | `python scripts/evaluate_recovery.py Mjlab-Recovery-LittleWhite-V4 <model_XXXX.pt>` |
 
 ## 匯出走路 policy 給 V3 Pro
@@ -116,6 +119,7 @@ src/mjlab/
   rl/cts/                    CTS：老師／學生同時訓練
   rl/robogauge/              學生用的 MoE 網路
   terrains/robogauge.py      七種地形 × 十級難度
+  terrains/steep.py          陡坡和高樓梯
   其他                       mjlab 1.5.3 框架
 scripts/                     檢查環境、訓練、測試、匯出
 docs/                        參數、差異和結果

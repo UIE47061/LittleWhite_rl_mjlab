@@ -9,6 +9,7 @@ from mjlab.tasks.velocity.mdp import (
   command_levels_lin_vel,
   terrain_levels_command_progress,
 )
+from mjlab.terrains.robogauge import ROBOGAUGE_TERRAIN_NAMES
 
 
 class terrain_levels:
@@ -19,10 +20,20 @@ class terrain_levels:
     return terrain_levels_command_progress(env, env_ids, **params)
 
   def state_dict(self):
-    return {"levels": self._terrain.terrain_levels.cpu().clone()}
+    return {
+      "levels": self._terrain.terrain_levels.cpu().clone(),
+      "terrains": self._names(),
+    }
+
+  def _names(self):
+    return tuple(self._terrain.cfg.terrain_generator.sub_terrains)
 
   def load_state_dict(self, state):
     terrain, levels = self._terrain, state["levels"]
+    # Checkpoints from before the names were saved all have the seven terrains.
+    if tuple(state.get("terrains", ROBOGAUGE_TERRAIN_NAMES)) != self._names():
+      print("[WARN] Other terrains than before: terrain levels start over.")
+      return
     if levels.shape != terrain.terrain_levels.shape:
       print("[WARN] Another number of robots than before: terrain levels start over.")
       return

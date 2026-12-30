@@ -5,9 +5,65 @@ from __future__ import annotations
 import math
 
 import torch
-from rsl_rl.modules.distribution import Distribution
+from rsl_rl.modules.distribution import BetaDistribution, Distribution
 from torch import nn
 from torch.distributions import Beta, Normal
+
+
+class CalmStepsBetaDistribution(BetaDistribution):
+  """Beta policy that acts without noise on some steps, as it does on the robot.
+
+  A policy that always trains with action noise can come to need it: it stands still until
+  the noise kicks it out of its stance. On the steps marked in ``calm`` the mean is played.
+  Such a step says nothing about which action would have been better, so PPO must not learn
+  from it: it gets a constant distribution, hence ratio 1, KL 0 and no gradient. The critic
+  still learns from it, and noisy steps in between are credited with what follows them.
+
+  It also keeps the network output out of the dead end of the softplus. The entropy bonus
+  likes a uniform distribution, that is an output far below zero, and there the gradient is
+  gone: standing robots ended up at -1700, their mean action was exactly zero whatever they
+  saw, and nothing could teach them to start walking. Outputs below ``floor`` therefore get
+  a constant upward gradient.
+  """
+
+  calm: torch.Tensor | None = None
+  """Shape [batch, 1], true where the next ``update`` is for a calm step."""
+
+  floor: float = 1.0
+  pull: float = 0.05
+
+  def update(self, mlp_output: torch.Tensor) -> None:
+    if mlp_output.requires_grad:
+      # Same as the loss ``pull * (floor - mlp_output).clamp(min=0).sum((-2, -1)).mean()``.
+      push = (mlp_output.detach() < self.floor) * (self.pull / mlp_output.shape[0])
+      mlp_output.register_hook(lambda grad: grad - push)
+    super().update(mlp_output)
+    self._own = self._distribution
+    if self.calm is None:
+      return
+    fixed = torch.full_like(self._alpha, 2.0)
+    self._alpha = torch.where(self.calm, fixed, self._alpha)
+    self._beta = torch.where(self.calm, fixed, self._beta)
+    self._distribution = Beta(self._alpha, self._beta)
+
+  @property
+  def mean(self) -> torch.Tensor:
+    return self._own.mean * self._range_scale + self._range_offset
+
+  @property
+  def std(self) -> torch.Tensor:
+    return self._own.stddev * self._range_scale
+
+  @property
+  def entropy(self) -> torch.Tensor:
+    entropy = self._own.entropy().sum(dim=-1)
+    if self.calm is None:
+      return entropy
+    return torch.where(self.calm.squeeze(-1), entropy.detach(), entropy)
+
+  def sample(self) -> torch.Tensor:
+    noisy = super().sample()
+    return noisy if self.calm is None else torch.where(self.calm, self.mean, noisy)
 
 
 class _TailExpandedBetaMean(nn.Module):

@@ -5,15 +5,26 @@
 #   scripts/train.sh status           how far, how long still, main numbers
 #   scripts/train.sh pause            stop at once; at most SAVE_EVERY iterations are lost
 #   scripts/train.sh resume [RUN]     go on from the newest checkpoint of RUN (or the last run)
+#   scripts/train.sh from FILE        go on from a checkpoint file of another task
+#
+# Slopes to 48 degrees and stairs to 22 cm, from a checkpoint of the normal task:
+#   STEEP=1 ITERATIONS=30000 scripts/train.sh from <model_XXXX.pt>
+# STEEP=1 is needed for status, pause and resume of that training, too.
 #
 # Settings can be given in front, e.g.  NUM_ENVS=2048 scripts/train.sh start
 # and mjlab options behind,        e.g.  scripts/train.sh start --agent.seed 7
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-TASK=Mjlab-Velocity-RoboGauge-LittleWhite-V3-Pro-CTS-MoE
-RUNS=logs/rsl_rl/little_white_v3_pro_robogauge
-SESSION=littlewhite_v3pro
+if [ -n "${STEEP:-}" ]; then
+  TASK=Mjlab-Velocity-RoboGauge-LittleWhite-V3-Pro-Steep-CTS-MoE
+  RUNS=logs/rsl_rl/little_white_v3_pro_steep
+  SESSION=littlewhite_v3pro_steep
+else
+  TASK=Mjlab-Velocity-RoboGauge-LittleWhite-V3-Pro-CTS-MoE
+  RUNS=logs/rsl_rl/little_white_v3_pro_robogauge
+  SESSION=littlewhite_v3pro
+fi
 NUM_ENVS=${NUM_ENVS:-4096}
 ITERATIONS=${ITERATIONS:-20000}
 SAVE_EVERY=${SAVE_EVERY:-250}
@@ -43,6 +54,17 @@ launch() {
 newest_checkpoint() { ls "$1" | sed -n 's/^model_\([0-9]*\)\.pt$/\1/p' | sort -n | tail -1; }
 
 case "${1:-}" in
+  from)
+    file=${2:?which checkpoint file?}
+    last=$(basename "$file" | sed -n "s/^model_\\([0-9]*\\)\\.pt$/\\1/p")
+    [ -n "$last" ] || { echo "not a model_XXXX.pt file: $file"; exit 1; }
+    # The name sorts before the dated runs, so it never counts as the newest one.
+    run=0000_from_$last
+    mkdir -p "$RUNS/$run"
+    cp -n "$file" "$RUNS/$run/"
+    shift 2
+    exec "$0" resume "$run" "$@"
+    ;;
   start)
     shift
     launch --agent.max-iterations "$ITERATIONS" "$@"
@@ -72,6 +94,6 @@ case "${1:-}" in
     [ -d "$RUNS" ] && run=$(ls "$RUNS" | tail -1) && echo "newest run: $RUNS/$run, checkpoint: $(newest_checkpoint "$RUNS/$run")"
     ;;
   *)
-    sed -n '2,11p' "$0"; exit 1
+    sed -n '2,17p' "$0"; exit 1
     ;;
 esac
